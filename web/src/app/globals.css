@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #EDF1F5;
+  color: #1E293B;
+}
+
+@keyframes bellRing {
+  0% { transform: rotate(0deg) scale(1); }
+  15% { transform: rotate(18deg) scale(1.1); }
+  30% { transform: rotate(-16deg) scale(1.1); }
+  45% { transform: rotate(12deg) scale(1.06); }
+  60% { transform: rotate(-10deg) scale(1.04); }
+  75% { transform: rotate(6deg) scale(1.02); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.animate-bell-ring {
+  animation: bellRing 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  transform-origin: top center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bell-ring, .animate-spin, .animate-ping, .animate-pulse {
+    animation: none !important;
+  }
+}

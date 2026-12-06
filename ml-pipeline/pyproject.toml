@@ -1,0 +1,6 @@
+[project]
+name = "chigrow-ml-pipeline"
+version = "1.0.0"
+description = "ChiGrow 360-degree 3DGS de-duplication and HSV color segmentation pipeline"
+requires-python = ">=3.10"
+dependencies = []

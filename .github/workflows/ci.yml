@@ -1,0 +1,79 @@
+name: ChiGrow CI Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-dashboard:
+    name: Web Dashboard (Typecheck & Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run TypeScript strict check
+        run: npm run typecheck
+
+      - name: Build Next.js production bundle
+        run: npm run build
+
+  ml-vision-pipeline:
+    name: ML & 3DGS Pipeline (Unit Tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ml-pipeline
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate HSV threshold configuration
+        run: python -c "import json, pathlib; cfg = json.loads(pathlib.Path('config/hsv_thresholds.json').read_text()); assert len(cfg['fruit_classes']) == 3 and len(cfg['leaf_classes']) == 4"
+
+      - name: Run ML & 3DGS unit tests
+        run: python -m unittest discover -s tests -v
+
+  esp32-firmware-check:
+    name: ESP32 Firmware Protocol Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Closed-Loop JSON Commands in Sketch
+        run: |
+          python3 - << 'EOF'
+          import pathlib, sys
+          sketch = pathlib.Path("firmware/esp32-scanner/esp32_scanner.ino").read_text(encoding="utf-8")
+          required_tokens = ["START_SCAN", "READY_TO_CAPTURE", "NEXT_ANGLE", "ABORT_SCAN", "PIN_ENABLE"]
+          missing = [tok for tok in required_tokens if tok not in sketch]
+          if missing:
+              print(f"Missing protocol tokens in firmware: {missing}", file=sys.stderr)
+              sys.exit(1)
+          print("ESP32 closed-loop protocol tokens verified successfully.")
+          EOF

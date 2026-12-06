@@ -1,0 +1,60 @@
+{
+  "scan_config": {
+    "default_total_shots": 15,
+    "default_angle_step_deg": 24,
+    "settling_delay_ms_range": [200, 300]
+  },
+  "fruit_classes": [
+    {
+      "key": "hijau",
+      "label": "Hijau (Mentah)",
+      "hue_deg": [38, 85],
+      "sat_pct": [45, 100],
+      "val_pct": [35, 95]
+    },
+    {
+      "key": "hijauKemerahan",
+      "label": "Hijau Kemerahan (Transisi)",
+      "hue_deg": [15, 37],
+      "sat_pct": [55, 100],
+      "val_pct": [45, 98]
+    },
+    {
+      "key": "merah",
+      "label": "Merah (Matang Penuh / Siap Panen)",
+      "hue_deg_ranges": [[0, 14], [345, 360]],
+      "sat_pct": [60, 100],
+      "val_pct": [35, 100]
+    }
+  ],
+  "leaf_classes": [
+    {
+      "key": "hijau",
+      "label": "Hijau (Sehat / Nutrisi Optimal)",
+      "hue_deg": [96, 165],
+      "sat_pct": [40, 95],
+      "val_pct": [35, 90]
+    },
+    {
+      "key": "hijauKekuningan",
+      "label": "Hijau Kekuningan (Indikasi Awal Hara / Fluktuasi EC-pH)",
+      "hue_deg": [63, 95],
+      "sat_pct": [35, 90],
+      "val_pct": [50, 95]
+    },
+    {
+      "key": "kuning",
+      "label": "Kuning (Klorosis Sedang)",
+      "hue_deg": [38, 62],
+      "sat_pct": [45, 100],
+      "val_pct": [60, 100]
+    },
+    {
+      "key": "coklat",
+      "label": "Coklat (Nekrosis / Daun Tua)",
+      "hue_deg": [12, 35],
+      "sat_pct": [30, 80],
+      "val_pct": [20, 58]
+    }
+  ]
+}
